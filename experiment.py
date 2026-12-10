@@ -267,6 +267,7 @@ class symbolic_cues_2025(klibs.Experiment):
                 # if mouse ins at start position, set at_start to True
                 for lift_off in lift_offs:
                     if self.bounds.within_boundary(START, lift_off):
+                        print('hi')
                         self.opti.start_listening()
                         at_start = True
                         break
@@ -290,6 +291,8 @@ class symbolic_cues_2025(klibs.Experiment):
         item_touched = None
         reaction_time = None
         movement_time = None
+
+        smart_sleep(50)
 
         # Proceed through trial until successful or erroneous behaviour
         while not bad_behaviour and item_touched is None:
